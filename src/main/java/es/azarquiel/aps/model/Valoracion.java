@@ -21,8 +21,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "valoracion",
         uniqueConstraints = @UniqueConstraint(name = "uk_valoracion_usuario_contenido",
-                columnNames = {"usuario_id", "contenido_id"}),
-        check = @CheckConstraint(name = "ck_valoracion_puntuacion", constraint = "puntuacion between 1 and 5"))
+                columnNames = {"usuario_id", "contenido_id"}))
 public class Valoracion {
 
     @Id
@@ -38,7 +37,8 @@ public class Valoracion {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Contenido contenido;
 
-    @Column(nullable = false)
+    @Column(nullable = false, check = @CheckConstraint(
+            name = "ck_valoracion_puntuacion", constraint = "puntuacion between 1 and 5"))
     private byte puntuacion;
 
     @Column(name = "fecha_valoracion", nullable = false, columnDefinition = "datetime")

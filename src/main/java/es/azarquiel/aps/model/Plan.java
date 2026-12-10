@@ -12,8 +12,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
-@Table(name = "plan", check = @CheckConstraint(
-        name = "ck_plan_precio_mensual", constraint = "precio_mensual >= 0"))
+@Table(name = "plan")
 public class Plan {
 
     @Id
@@ -23,7 +22,8 @@ public class Plan {
     @Column(nullable = false, unique = true, length = 50)
     private String nombre;
 
-    @Column(name = "precio_mensual", nullable = false, precision = 6, scale = 2)
+    @Column(name = "precio_mensual", nullable = false, precision = 6, scale = 2,
+            check = @CheckConstraint(name = "ck_plan_precio_mensual", constraint = "precio_mensual >= 0"))
     private BigDecimal precioMensual;
 
     @Column(name = "incluye_deportes", nullable = false, columnDefinition = "boolean")
