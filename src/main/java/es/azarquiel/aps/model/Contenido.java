@@ -22,9 +22,7 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
-@Table(name = "contenido", check = @CheckConstraint(
-        name = "ck_contenido_duracion",
-        constraint = "duracion_minutos IS NULL OR duracion_minutos > 0"))
+@Table(name = "contenido")
 public class Contenido {
 
     public enum Tipo {
@@ -56,7 +54,8 @@ public class Contenido {
     @Column(name = "fecha_emision", columnDefinition = "datetime")
     private LocalDateTime fechaEmision;
 
-    @Column(name = "duracion_minutos")
+    @Column(name = "duracion_minutos", check = @CheckConstraint(name = "ck_contenido_duracion",
+            constraint = "duracion_minutos IS NULL OR duracion_minutos > 0"))
     private Integer duracionMinutos;
 
     @Column(nullable = false, columnDefinition = "boolean")
