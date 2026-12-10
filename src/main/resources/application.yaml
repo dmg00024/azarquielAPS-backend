@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: AzarquielPlayStreaming
+  main:
+    keep-alive: true
+  datasource:
+    url: jdbc:mysql://localhost:3306/azarquiel_streaming
+    username: aps_admin
+    password: aps2026
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
