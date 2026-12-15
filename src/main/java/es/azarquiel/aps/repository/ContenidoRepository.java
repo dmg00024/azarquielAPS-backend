@@ -47,4 +47,16 @@ public interface ContenidoRepository extends JpaRepository<Contenido, Long> {
             """)
     List<Contenido> buscarBienValorados(@Param("mediaMinima") double mediaMinima,
                                         @Param("minimoValoraciones") long minimoValoraciones);
+
+    // SQL nativo: estrenos recientes del catálogo.
+    @Query(value = """
+            SELECT c.*
+            FROM contenido c
+            WHERE c.disponible = TRUE
+              AND c.fecha_estreno BETWEEN
+                  DATE_SUB(CURRENT_DATE, INTERVAL :dias DAY)
+                  AND CURRENT_DATE
+            ORDER BY c.fecha_estreno DESC, c.id DESC
+            """, nativeQuery = true)
+    List<Contenido> buscarEstrenosRecientes(@Param("dias") int dias);
 }
